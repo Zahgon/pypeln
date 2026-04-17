@@ -13,7 +13,7 @@ from .to_stage import to_stage
 @dataclass
 class Concat(ApplyProcess):
     async def apply(self, worker: Worker, elem: tp.Any, **kwargs):
-        await worker.stage_params.output_queues.put(elem)
+        pass
 
 
 def concat(

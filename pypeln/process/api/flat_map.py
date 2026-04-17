@@ -20,12 +20,7 @@ class FlatMap(ApplyProcess):
     f: FlatMapFn
 
     def apply(self, worker: Worker, elem: tp.Any, **kwargs):
-        if "element_index" in worker.f_args:
-            kwargs["element_index"] = elem.index
-
-        for i, y in enumerate(self.f(elem.value, **kwargs)):
-            elem_y = pypeln_utils.Element(index=elem.index + (i,), value=y)
-            worker.stage_params.output_queues.put(elem_y)
+        pass
 
 
 @tp.overload

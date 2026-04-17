@@ -11,7 +11,7 @@ from .to_stage import to_stage
 @dataclass
 class Concat(ApplyProcess):
     def apply(self, worker: Stage, elem: tp.Any, **kwargs) -> tp.Iterable:
-        yield elem
+        pass
 
 
 def concat(

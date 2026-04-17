@@ -18,11 +18,7 @@ class FlatMap(ApplyProcess):
     f: FlatMapFn
 
     def apply(self, worker: Stage, elem: tp.Any, **kwargs) -> tp.Iterable:
-        if "element_index" in worker.f_args:
-            kwargs["element_index"] = elem.index
-
-        for i, y in enumerate(self.f(elem.value, **kwargs)):
-            yield pypeln_utils.Element(index=elem.index + (i,), value=y)
+        pass
 
 
 @tp.overload

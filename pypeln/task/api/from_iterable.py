@@ -60,27 +60,7 @@ class FromIterable(tp.NamedTuple):
         queue: IterableQueue,
         loop: asyncio.AbstractEventLoop,
     ):
-        try:
-            for i, x in enumerate(iterable):
-                if not isinstance(x, pypeln_utils.Element):
-                    x = pypeln_utils.Element(index=(i,), value=x)
-
-                if worker.is_done:
-                    return
-
-                while queue.full():
-                    if worker.is_done:
-                        return
-
-                    time.sleep(pypeln_utils.TIMEOUT)
-
-                asyncio.run_coroutine_threadsafe(queue.put(x), loop)
-
-            asyncio.run_coroutine_threadsafe(queue.worker_done(), loop)
-
-        except BaseException as e:
-            e = queue.get_pipeline_exception(e)
-            asyncio.run_coroutine_threadsafe(queue.raise_exception(e), loop)
+        pass
 
 
 @tp.overload

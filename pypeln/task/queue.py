@@ -26,51 +26,10 @@ class IterableQueue(asyncio.Queue, tp.Generic[T], tp.Iterable[T]):
         )
 
     async def get(self) -> tp.Awaitable[T]:
-        while True:
-            # with self.namespace:
-            has_exception = self.namespace.exception
-
-            if has_exception:
-                exception, trace = await self.exception_queue.get()
-
-                try:
-                    exception = exception(f"\n\n{trace}")
-                except:
-                    exception = Exception(f"\n\nOriginal: {exception}\n\n{trace}")
-
-                raise exception
-
-            x = await super().get()
-
-            if isinstance(x, pypeln_utils.Done):
-                self.namespace.remaining -= 1
-
-            return x
+        pass
 
     def _get_nowait(self) -> T:
-        while True:
-            # with self.namespace:
-            has_exception = self.namespace.exception
-
-            if has_exception:
-                exception, trace = self.exception_queue.get_nowait()
-
-                try:
-                    exception = exception(f"\n\n{trace}")
-                except:
-                    exception = Exception(f"\n\nOriginal: {exception}\n\n{trace}")
-
-                raise exception
-
-            x = super().get_nowait()
-
-            if isinstance(x, pypeln_utils.Continue):
-                continue
-            elif isinstance(x, pypeln_utils.Done):
-                self.namespace.remaining -= 1
-                continue
-
-            return x
+        pass
 
     def __iter__(self) -> tp.Iterator[T]:
         while not self.is_done():
@@ -95,58 +54,34 @@ class IterableQueue(asyncio.Queue, tp.Generic[T], tp.Iterable[T]):
             yield x
 
     def is_done(self):
-        return self.namespace.force_stop or (
-            self.namespace.remaining <= 0 and self.empty()
-        )
+        pass
 
     async def worker_done(self):
-        await self.put(pypeln_utils.DONE)
+        pass
 
     def worker_done_nowait(self):
-        self.put_nowait(pypeln_utils.DONE)
+        pass
 
     async def stop(self):
-        self.namespace.remaining = 0
-        await self.put(pypeln_utils.CONTINUE)
+        pass
 
     def stop_nowait(self):
-        self.namespace.remaining = 0
-        self.put_nowait(pypeln_utils.CONTINUE)
+        pass
 
     async def kill(self):
-        self.namespace.force_stop = True
-        await self.put(pypeln_utils.CONTINUE)
+        pass
 
     def kill_nowait(self):
-        self.namespace.force_stop = True
-        self.put_nowait(pypeln_utils.CONTINUE)
+        pass
 
     async def raise_exception(self, exception: BaseException):
-        pypeline_exception = self.get_pipeline_exception(exception)
-
-        self.namespace.exception = True
-        await self.exception_queue.put(pypeline_exception)
-        await self.put(pypeln_utils.CONTINUE)
+        pass
 
     def raise_exception_nowait(self, exception: BaseException):
-        pypeline_exception = self.get_pipeline_exception(exception)
-
-        self.namespace.exception = True
-        self.exception_queue.put_nowait(pypeline_exception)
-        self.put_nowait(pypeln_utils.CONTINUE)
+        pass
 
     def get_pipeline_exception(self, exception: BaseException) -> PipelineException:
-        if isinstance(exception, PipelineException):
-            return exception
-
-        exception_type, _exception, _traceback = sys.exc_info()
-        trace = "".join(
-            traceback.format_exception(exception_type, _exception, _traceback)
-        )
-
-        trace = f"{exception.args}\n\n{trace}"
-
-        return PipelineException(exception_type, trace)
+        pass
 
 
 class OutputQueues(tp.List[IterableQueue[T]], tp.Generic[T]):
@@ -155,29 +90,22 @@ class OutputQueues(tp.List[IterableQueue[T]], tp.Generic[T]):
             await queue.put(x)
 
     def put_nowait(self, x: T):
-        for queue in self:
-            queue.put_nowait(x)
+        pass
 
     async def worker_done(self):
-        for queue in self:
-            await queue.worker_done()
+        pass
 
     def worker_done_nowait(self):
-        for queue in self:
-            queue.worker_done_nowait()
+        pass
 
     async def stop(self):
-        for queue in self:
-            await queue.stop()
+        pass
 
     def stop_nowait(self):
-        for queue in self:
-            queue.stop_nowait()
+        pass
 
     async def kill(self):
-        for queue in self:
-            await queue.kill()
+        pass
 
     def kill_nowait(self):
-        for queue in self:
-            queue.kill_nowait()
+        pass

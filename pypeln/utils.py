@@ -48,7 +48,7 @@ class Element(tp.NamedTuple):
     value: T
 
     def set(self, value: T):
-        return Element(self.index, value)
+        pass
 
     def __lt__(self, x: "Element") -> bool:
         return self.index < x.index

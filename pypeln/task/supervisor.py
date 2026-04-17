@@ -17,22 +17,10 @@ class Supervisor:
     done: bool = False
 
     async def stop(self):
-        self.done = True
-
-        for worker in self.workers:
-            worker.stop()
-
-        while any(not worker.is_done for worker in self.workers):
-            await asyncio.sleep(pypeln_utils.TIMEOUT)
+        pass
 
     def stop_nowait(self):
-        self.done = True
-
-        for worker in self.workers:
-            worker.stop()
-
-        while any(not worker.is_done for worker in self.workers):
-            time.sleep(pypeln_utils.TIMEOUT)
+        pass
 
     def start(self):
         for worker in self.workers:

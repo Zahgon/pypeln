@@ -38,7 +38,7 @@ class StageParams(tp.NamedTuple):
         )
 
     def worker_done(self):
-        self.namespace.active_workers -= 1
+        pass
 
 
 class WorkerInfo(tp.NamedTuple):
@@ -165,15 +165,7 @@ class Worker(tp.Generic[T]):
         [self.process] = start_workers(self)
 
     def stop(self):
-        if self.process is None:
-            return
-
-        def cancel():
-            self.process.cancel()
-            # self.is_done = True
-
-        self.tasks.stop()
-        utils.run_function_in_loop(cancel)
+        pass
 
 
 class Applicable(pypeln_utils.Protocol):
@@ -199,14 +191,14 @@ class StageStatus(tp.NamedTuple):
         """
         `bool` : `True` if all workers finished.
         """
-        return True
+        pass
 
     @property
     def active_workers(self):
         """
         `int` : Number of active workers.
         """
-        return 0
+        pass
 
     def __str__(self):
         return (
@@ -255,23 +247,13 @@ class TaskPool:
             pass
 
     def on_task_done(self, task):
-        self.tasks.remove(task)
-
-        if self.semaphore:
-            self.semaphore.release()
+        pass
 
     def stop(self):
-        for task in self.tasks:
-            if not task.cancelled() or not task.done():
-                utils.run_function_in_loop(task.cancel)
-
-        self.tasks.clear()
+        pass
 
     async def join(self):
-        try:
-            await asyncio.gather(*self.tasks)
-        finally:
-            self.closed = True
+        pass
 
     async def __aenter__(self):
         return self

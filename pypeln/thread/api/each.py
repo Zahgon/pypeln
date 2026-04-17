@@ -20,10 +20,7 @@ class Each(ApplyProcess):
     f: EachFn
 
     def apply(self, worker: Worker, elem: tp.Any, **kwargs):
-        if "element_index" in worker.f_args:
-            kwargs["element_index"] = elem.index
-
-        self.f(elem.value, **kwargs)
+        pass
 
 
 @tp.overload

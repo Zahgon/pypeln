@@ -34,17 +34,7 @@ class Stage(pypeln_utils.BaseStage[T], tp.Iterable[T]):
     f_args: tp.List[str]
 
     def iter_dependencies(self) -> tp.Iterable[pypeln_utils.Element]:
-        iterators = [
-            iter(dependency.to_iterable(maxsize=0, return_index=True))
-            for dependency in self.dependencies
-        ]
-
-        while len(iterators) > 0:
-            for iterator in tuple(iterators):
-                try:
-                    yield next(iterator)
-                except StopIteration:
-                    iterators.remove(iterator)
+        pass
 
     def run(self) -> tp.Iterable:
         worker_info = WorkerInfo(index=0)
@@ -125,14 +115,14 @@ class StageStatus(tp.NamedTuple):
         """
         `bool` : `True` if all workers finished.
         """
-        return True
+        pass
 
     @property
     def active_workers(self):
         """
         `int` : Number of active workers.
         """
-        return 0
+        pass
 
     def __str__(self):
         return (

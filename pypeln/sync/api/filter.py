@@ -18,11 +18,7 @@ class Filter(ApplyProcess):
     f: FilterFn
 
     def apply(self, worker: Stage, elem: tp.Any, **kwargs) -> tp.Iterable:
-        if "element_index" in worker.f_args:
-            kwargs["element_index"] = elem.index
-
-        if self.f(elem.value, **kwargs):
-            yield elem
+        pass
 
 
 @tp.overload
@@ -94,27 +90,4 @@ def filter(
     Returns:
         Returns a `Stage` if the `stage` parameters is given, else it returns a `Partial`.
     """
-
-    if isinstance(stage, pypeln_utils.Undefined):
-        return pypeln_utils.Partial(
-            lambda stage: filter(
-                f,
-                stage=stage,
-                workers=workers,
-                maxsize=maxsize,
-                timeout=timeout,
-                on_start=on_start,
-                on_done=on_done,
-            )
-        )
-
-    stage_ = to_stage(stage, maxsize=maxsize)
-
-    return Stage(
-        process_fn=Filter(f),
-        timeout=timeout,
-        dependencies=[stage_],
-        on_start=on_start,
-        on_done=on_done,
-        f_args=pypeln_utils.function_args(f),
-    )
+    pass

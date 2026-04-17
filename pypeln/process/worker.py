@@ -41,8 +41,7 @@ class StageParams(tp.NamedTuple):
         )
 
     def worker_done(self):
-        with self.namespace:
-            self.namespace.active_workers -= 1
+        pass
 
 
 class WorkerInfo(tp.NamedTuple):
@@ -130,35 +129,13 @@ class Worker(tp.Generic[T]):
         [self.process] = start_workers(self, use_threads=self.use_threads)
 
     def stop(self):
-        if self.process is None:
-            return
-
-        if not self.process.is_alive():
-            return
-
-        if isinstance(self.process, multiprocessing.Process):
-            self.process.terminate()
-        else:
-            stopit.async_raise(
-                self.process.ident,
-                pypeln_utils.StopThreadException,
-            )
-
-        self.namespace.task_start_time = None
+        pass
 
     def done(self):
-        self.namespace.done = True
+        pass
 
     def did_timeout(self):
-        task_start_time = self.namespace.task_start_time
-        done = self.namespace.done
-
-        return (
-            self.timeout
-            and not done
-            and task_start_time is not None
-            and (time.time() - task_start_time > self.timeout)
-        )
+        pass
 
     @dataclass
     class MeasureTaskTime:
@@ -199,14 +176,14 @@ class StageStatus:
         """
         `bool` : `True` if all workers finished.
         """
-        return self._namespace.active_workers == 0
+        pass
 
     @property
     def active_workers(self):
         """
         `int` : Number of active workers.
         """
-        return self._namespace.active_workers
+        pass
 
     def __str__(self):
         return (

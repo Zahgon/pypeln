@@ -22,28 +22,7 @@ class FlatMap(ApplyProcess):
     f: FlatMapFn
 
     async def apply(self, worker: Worker, elem: tp.Any, **kwargs):
-        if "element_index" in worker.f_args:
-            kwargs["element_index"] = elem.index
-
-        ys: tp.Union[
-            tp.Iterable[pypeln_utils.Element],
-            tp.AsyncIterable[pypeln_utils.Element],
-            tp.Awaitable[tp.Iterable],
-        ] = self.f(elem.value, **kwargs)
-
-        if isinstance(ys, tp.AsyncIterable):
-            i = 0
-            async for y in ys:
-                elem_y = pypeln_utils.Element(index=elem.index + (i,), value=y)
-                await worker.stage_params.output_queues.put(elem_y)
-                i += 1
-        else:
-            if isinstance(ys, tp.Awaitable):
-                ys = await ys
-
-            for i, y in enumerate(ys):
-                elem_y = pypeln_utils.Element(index=elem.index + (i,), value=y)
-                await worker.stage_params.output_queues.put(elem_y)
+        pass
 
 
 @tp.overload

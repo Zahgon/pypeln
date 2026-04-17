@@ -109,7 +109,7 @@ class Stage(pypeln_utils.BaseStage[T], tp.Iterable[T]):
         return self.to_async_iterable(maxsize=self.maxsize, return_index=False)
 
     async def _await(self):
-        return [x async for x in self]
+        pass
 
     def __await__(self) -> tp.Generator[tp.Any, None, tp.List[T]]:
         return self._await().__await__()

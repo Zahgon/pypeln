@@ -20,15 +20,7 @@ class Map(ApplyProcess):
     f: MapFn
 
     async def apply(self, worker: Worker, elem: tp.Any, **kwargs):
-        if "element_index" in worker.f_args:
-            kwargs["element_index"] = elem.index
-
-        y = self.f(elem.value, **kwargs)
-
-        if isinstance(y, tp.Awaitable):
-            y = await y
-
-        await worker.stage_params.output_queues.put(elem.set(y))
+        pass
 
 
 @tp.overload
@@ -100,30 +92,4 @@ def map(
     Returns:
         Returns a `Stage` if the `stage` parameters is given, else it returns a `Partial`.
     """
-
-    if isinstance(stage, pypeln_utils.Undefined):
-        return pypeln_utils.Partial(
-            lambda stage: map(
-                f,
-                stage=stage,
-                workers=workers,
-                maxsize=maxsize,
-                timeout=timeout,
-                on_start=on_start,
-                on_done=on_done,
-            )
-        )
-
-    stage = to_stage(stage, maxsize=maxsize)
-
-    return Stage(
-        process_fn=Map(f),
-        workers=workers,
-        maxsize=maxsize,
-        timeout=timeout,
-        total_sources=1,
-        dependencies=[stage],
-        on_start=on_start,
-        on_done=on_done,
-        f_args=pypeln_utils.function_args(f),
-    )
+    pass

@@ -36,8 +36,4 @@ class Namespace:
         self._lock.release()
 
     def _locked(self) -> bool:
-        if self._lock.acquire(block=False):
-            self._lock.release()
-            return False
-        else:
-            return True
+        pass

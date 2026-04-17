@@ -23,38 +23,7 @@ class IterableQueue(Queue, tp.Generic[T], tp.Iterable[T]):
         self.exception_queue: "Queue[PipelineException]" = Queue()
 
     def get(self, block: bool = True, timeout: tp.Optional[float] = None) -> T:
-        while True:
-            if self.namespace.exception:
-                exception, trace = self.exception_queue.get()
-
-                try:
-                    exception = exception(f"\n\n{trace}")
-                except:
-                    exception = Exception(f"\n\nOriginal: {exception}\n\n{trace}")
-
-                raise exception
-
-            # get is implemented like this for thread but not for process
-            # because processes can be stopped easily were as
-            # threads have to be active when being terminated, implementing
-            # get in this way ensures the thread constantly active.
-            if block and timeout is None:
-                while True:
-                    try:
-                        x = super().get(block=True, timeout=pypeln_utils.TIMEOUT)
-                        break
-                    except Empty:
-                        continue
-            else:
-                x = super().get(block=block, timeout=timeout)
-
-            if isinstance(x, pypeln_utils.Done):
-                with self.namespace:
-                    self.namespace.remaining -= 1
-
-                continue
-
-            return x
+        pass
 
     # put is implemented like this for thread but not for process
     # because processes can be stopped easily were as
@@ -72,11 +41,7 @@ class IterableQueue(Queue, tp.Generic[T], tp.Iterable[T]):
             return super().put(x, block=False, timeout=timeout)
 
     def clear(self):
-        try:
-            while True:
-                self.get_nowait()
-        except Empty:
-            pass
+        pass
 
     def __iter__(self) -> tp.Iterator[T]:
         while not self.is_done():
@@ -88,44 +53,24 @@ class IterableQueue(Queue, tp.Generic[T], tp.Iterable[T]):
             yield x
 
     def is_done(self):
-        force_stop = self.namespace.force_stop
-        remaining = self.namespace.remaining
-
-        return force_stop or (remaining <= 0 and self.empty())
+        pass
 
     def worker_done(self):
-        self.put(pypeln_utils.DONE)
+        pass
         # with self.namespace:
         #     self.namespace.remaining -= 1
 
     def stop(self):
-        with self.namespace:
-            self.namespace.remaining = 0
-        self.clear()
+        pass
 
     def kill(self):
-        with self.namespace:
-            self.namespace.remaining = 0
-            self.namespace.force_stop = True
-        self.clear()
+        pass
 
     def raise_exception(self, exception: BaseException):
-        pipeline_exception = self.get_pipeline_exception(exception)
-        self.namespace.exception = True
-        self.exception_queue.put(pipeline_exception)
+        pass
 
     def get_pipeline_exception(self, exception: BaseException) -> PipelineException:
-        if isinstance(exception, PipelineException):
-            return exception
-
-        exception_type, _exception, _traceback = sys.exc_info()
-        trace = "".join(
-            traceback.format_exception(exception_type, _exception, _traceback)
-        )
-
-        trace = f"{exception.args}\n\n{trace}"
-
-        return PipelineException(exception_type, trace)
+        pass
 
 
 class OutputQueues(tp.List[IterableQueue[T]], tp.Generic[T]):
@@ -134,13 +79,10 @@ class OutputQueues(tp.List[IterableQueue[T]], tp.Generic[T]):
             queue.put(x)
 
     def worker_done(self):
-        for queue in self:
-            queue.worker_done()
+        pass
 
     def stop(self):
-        for queue in self:
-            queue.stop()
+        pass
 
     def kill(self):
-        for queue in self:
-            queue.kill()
+        pass

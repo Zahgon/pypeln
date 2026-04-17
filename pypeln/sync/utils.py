@@ -16,11 +16,11 @@ class StageStatus(object):
 
     @property
     def done(self):
-        return True
+        pass
 
     @property
     def active_workers(self):
-        return 0
+        pass
 
     def __str__(self):
         return (
